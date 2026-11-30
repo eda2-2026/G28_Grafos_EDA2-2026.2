@@ -1,0 +1,201 @@
+id,horario,loja,origem,destino
+1,10:02,Farmácia Bem Estar,03-04,06-05
+2,10:06,Farmácia Bem Estar,03-04,06-02
+3,10:15,Farmácia Bem Estar,03-04,02-06
+4,10:17,Pizzaria Forno a Lenha,09-15,12-08
+5,10:19,Mercado Bom Preço,12-06,07-00
+6,10:24,Mercado Bom Preço,12-06,01-17
+7,10:27,Pizzaria Forno a Lenha,09-15,08-14
+8,10:34,Farmácia Bem Estar,03-04,08-04
+9,10:38,Farmácia Bem Estar,03-04,00-05
+10,10:39,Mercado Bom Preço,12-06,05-07
+11,10:42,Pizzaria Forno a Lenha,09-15,03-17
+12,10:50,Pizzaria Forno a Lenha,09-15,14-14
+13,10:51,Mercado Bom Preço,12-06,11-09
+14,10:52,Pizzaria Forno a Lenha,09-15,12-09
+15,10:53,Pizzaria Forno a Lenha,09-15,07-18
+16,10:59,Mercado Bom Preço,12-06,14-03
+17,11:02,Pizzaria Forno a Lenha,09-15,14-04
+18,11:02,Mercado Bom Preço,12-06,11-01
+19,11:02,Mercado Bom Preço,12-06,11-04
+20,11:02,Mercado Bom Preço,12-06,14-17
+21,11:02,Farmácia Bem Estar,03-04,05-10
+22,11:05,Mercado Bom Preço,12-06,03-19
+23,11:12,Mercado Bom Preço,12-06,00-12
+24,11:18,Mercado Bom Preço,12-06,02-15
+25,11:22,Mercado Bom Preço,12-06,02-05
+26,11:25,Mercado Bom Preço,12-06,05-19
+27,11:28,Farmácia Bem Estar,03-04,05-02
+28,11:29,Mercado Bom Preço,12-06,13-07
+29,11:35,Farmácia Bem Estar,03-04,06-12
+30,11:36,Farmácia Bem Estar,03-04,12-11
+31,11:38,Pizzaria Forno a Lenha,09-15,10-16
+32,11:38,Pizzaria Forno a Lenha,09-15,01-12
+33,11:38,Pizzaria Forno a Lenha,09-15,11-16
+34,11:45,Pizzaria Forno a Lenha,09-15,06-17
+35,11:48,Pizzaria Forno a Lenha,09-15,03-12
+36,11:48,Farmácia Bem Estar,03-04,08-05
+37,11:49,Pizzaria Forno a Lenha,09-15,08-11
+38,11:51,Pizzaria Forno a Lenha,09-15,02-11
+39,11:51,Pizzaria Forno a Lenha,09-15,11-11
+40,11:54,Pizzaria Forno a Lenha,09-15,07-19
+41,11:56,Farmácia Bem Estar,03-04,06-02
+42,11:59,Pizzaria Forno a Lenha,09-15,04-14
+43,12:01,Pizzaria Forno a Lenha,09-15,07-15
+44,12:07,Pizzaria Forno a Lenha,09-15,06-03
+45,12:07,Mercado Bom Preço,12-06,07-11
+46,12:07,Mercado Bom Preço,12-06,01-04
+47,12:09,Farmácia Bem Estar,03-04,07-16
+48,12:09,Farmácia Bem Estar,03-04,04-00
+49,12:10,Farmácia Bem Estar,03-04,03-12
+50,12:11,Farmácia Bem Estar,03-04,13-02
+51,12:13,Mercado Bom Preço,12-06,04-18
+52,12:17,Pizzaria Forno a Lenha,09-15,12-18
+53,12:27,Pizzaria Forno a Lenha,09-15,13-14
+54,12:30,Farmácia Bem Estar,03-04,06-11
+55,12:37,Farmácia Bem Estar,03-04,13-06
+56,12:37,Pizzaria Forno a Lenha,09-15,03-09
+57,12:38,Farmácia Bem Estar,03-04,11-05
+58,12:44,Pizzaria Forno a Lenha,09-15,12-19
+59,12:49,Pizzaria Forno a Lenha,09-15,02-08
+60,12:50,Farmácia Bem Estar,03-04,14-15
+61,13:00,Mercado Bom Preço,12-06,13-08
+62,13:02,Pizzaria Forno a Lenha,09-15,01-06
+63,13:06,Pizzaria Forno a Lenha,09-15,14-17
+64,13:10,Pizzaria Forno a Lenha,09-15,11-17
+65,13:10,Mercado Bom Preço,12-06,12-03
+66,13:11,Mercado Bom Preço,12-06,02-14
+67,13:11,Farmácia Bem Estar,03-04,12-12
+68,13:12,Pizzaria Forno a Lenha,09-15,01-19
+69,13:12,Pizzaria Forno a Lenha,09-15,02-15
+70,13:18,Mercado Bom Preço,12-06,05-06
+71,13:25,Pizzaria Forno a Lenha,09-15,02-04
+72,13:31,Mercado Bom Preço,12-06,14-01
+73,13:41,Pizzaria Forno a Lenha,09-15,12-08
+74,13:44,Farmácia Bem Estar,03-04,04-16
+75,13:44,Pizzaria Forno a Lenha,09-15,00-03
+76,13:47,Farmácia Bem Estar,03-04,06-16
+77,13:50,Pizzaria Forno a Lenha,09-15,01-01
+78,13:59,Farmácia Bem Estar,03-04,14-07
+79,14:15,Pizzaria Forno a Lenha,09-15,04-15
+80,14:25,Farmácia Bem Estar,03-04,09-03
+81,14:26,Farmácia Bem Estar,03-04,08-07
+82,14:27,Farmácia Bem Estar,03-04,10-14
+83,14:29,Pizzaria Forno a Lenha,09-15,01-10
+84,14:34,Farmácia Bem Estar,03-04,02-02
+85,14:38,Farmácia Bem Estar,03-04,02-13
+86,14:41,Farmácia Bem Estar,03-04,05-09
+87,14:52,Farmácia Bem Estar,03-04,01-01
+88,15:03,Pizzaria Forno a Lenha,09-15,01-00
+89,15:04,Farmácia Bem Estar,03-04,02-10
+90,15:07,Pizzaria Forno a Lenha,09-15,00-13
+91,15:14,Farmácia Bem Estar,03-04,12-19
+92,15:20,Mercado Bom Preço,12-06,05-15
+93,15:27,Pizzaria Forno a Lenha,09-15,07-03
+94,15:35,Pizzaria Forno a Lenha,09-15,04-16
+95,15:36,Farmácia Bem Estar,03-04,08-05
+96,15:38,Pizzaria Forno a Lenha,09-15,14-16
+97,15:39,Pizzaria Forno a Lenha,09-15,10-10
+98,15:45,Mercado Bom Preço,12-06,08-09
+99,15:48,Pizzaria Forno a Lenha,09-15,09-11
+100,15:53,Mercado Bom Preço,12-06,05-05
+101,15:53,Pizzaria Forno a Lenha,09-15,11-05
+102,15:55,Mercado Bom Preço,12-06,12-11
+103,16:06,Farmácia Bem Estar,03-04,13-10
+104,16:10,Farmácia Bem Estar,03-04,11-07
+105,16:16,Farmácia Bem Estar,03-04,14-19
+106,16:18,Farmácia Bem Estar,03-04,02-17
+107,16:21,Farmácia Bem Estar,03-04,11-09
+108,16:24,Farmácia Bem Estar,03-04,11-18
+109,16:25,Farmácia Bem Estar,03-04,03-02
+110,16:25,Farmácia Bem Estar,03-04,06-09
+111,16:25,Mercado Bom Preço,12-06,13-00
+112,16:32,Mercado Bom Preço,12-06,10-03
+113,16:34,Farmácia Bem Estar,03-04,12-17
+114,16:36,Farmácia Bem Estar,03-04,06-04
+115,16:38,Pizzaria Forno a Lenha,09-15,09-08
+116,16:40,Farmácia Bem Estar,03-04,10-02
+117,16:43,Farmácia Bem Estar,03-04,03-07
+118,16:47,Farmácia Bem Estar,03-04,13-10
+119,16:53,Mercado Bom Preço,12-06,01-16
+120,16:54,Mercado Bom Preço,12-06,02-18
+121,16:58,Pizzaria Forno a Lenha,09-15,00-19
+122,17:04,Mercado Bom Preço,12-06,01-12
+123,17:05,Farmácia Bem Estar,03-04,02-12
+124,17:14,Mercado Bom Preço,12-06,14-07
+125,17:15,Pizzaria Forno a Lenha,09-15,13-03
+126,17:22,Farmácia Bem Estar,03-04,09-03
+127,17:24,Mercado Bom Preço,12-06,14-19
+128,17:24,Pizzaria Forno a Lenha,09-15,09-12
+129,17:29,Pizzaria Forno a Lenha,09-15,10-19
+130,17:33,Mercado Bom Preço,12-06,00-11
+131,17:39,Pizzaria Forno a Lenha,09-15,02-05
+132,17:44,Farmácia Bem Estar,03-04,00-05
+133,17:47,Farmácia Bem Estar,03-04,00-10
+134,17:48,Pizzaria Forno a Lenha,09-15,06-19
+135,17:49,Pizzaria Forno a Lenha,09-15,13-18
+136,17:53,Pizzaria Forno a Lenha,09-15,00-13
+137,18:04,Pizzaria Forno a Lenha,09-15,11-12
+138,18:26,Pizzaria Forno a Lenha,09-15,00-16
+139,18:27,Farmácia Bem Estar,03-04,10-05
+140,18:30,Pizzaria Forno a Lenha,09-15,06-19
+141,18:30,Pizzaria Forno a Lenha,09-15,02-01
+142,18:33,Pizzaria Forno a Lenha,09-15,01-02
+143,18:35,Mercado Bom Preço,12-06,05-11
+144,18:37,Mercado Bom Preço,12-06,03-03
+145,18:38,Pizzaria Forno a Lenha,09-15,08-10
+146,18:43,Pizzaria Forno a Lenha,09-15,14-14
+147,18:44,Pizzaria Forno a Lenha,09-15,07-05
+148,18:46,Farmácia Bem Estar,03-04,12-16
+149,18:54,Pizzaria Forno a Lenha,09-15,13-00
+150,19:01,Farmácia Bem Estar,03-04,02-15
+151,19:05,Pizzaria Forno a Lenha,09-15,10-19
+152,19:08,Pizzaria Forno a Lenha,09-15,12-08
+153,19:10,Farmácia Bem Estar,03-04,05-14
+154,19:11,Mercado Bom Preço,12-06,06-17
+155,19:13,Pizzaria Forno a Lenha,09-15,12-16
+156,19:18,Mercado Bom Preço,12-06,10-10
+157,19:20,Farmácia Bem Estar,03-04,08-02
+158,19:25,Pizzaria Forno a Lenha,09-15,07-08
+159,19:39,Farmácia Bem Estar,03-04,13-03
+160,19:47,Mercado Bom Preço,12-06,11-06
+161,19:48,Mercado Bom Preço,12-06,12-09
+162,19:49,Mercado Bom Preço,12-06,06-12
+163,19:49,Mercado Bom Preço,12-06,09-19
+164,19:50,Pizzaria Forno a Lenha,09-15,00-18
+165,19:52,Farmácia Bem Estar,03-04,00-07
+166,19:53,Farmácia Bem Estar,03-04,07-09
+167,19:58,Farmácia Bem Estar,03-04,09-00
+168,20:00,Mercado Bom Preço,12-06,08-04
+169,20:01,Farmácia Bem Estar,03-04,13-08
+170,20:05,Mercado Bom Preço,12-06,13-05
+171,20:08,Pizzaria Forno a Lenha,09-15,10-13
+172,20:11,Mercado Bom Preço,12-06,00-03
+173,20:13,Pizzaria Forno a Lenha,09-15,06-08
+174,20:16,Mercado Bom Preço,12-06,08-01
+175,20:18,Pizzaria Forno a Lenha,09-15,00-04
+176,20:23,Mercado Bom Preço,12-06,12-19
+177,20:27,Farmácia Bem Estar,03-04,01-11
+178,20:37,Pizzaria Forno a Lenha,09-15,03-07
+179,20:37,Farmácia Bem Estar,03-04,11-13
+180,20:38,Mercado Bom Preço,12-06,08-13
+181,20:39,Pizzaria Forno a Lenha,09-15,03-16
+182,21:00,Mercado Bom Preço,12-06,05-18
+183,21:02,Farmácia Bem Estar,03-04,02-06
+184,21:05,Pizzaria Forno a Lenha,09-15,06-15
+185,21:09,Farmácia Bem Estar,03-04,14-16
+186,21:18,Pizzaria Forno a Lenha,09-15,12-19
+187,21:20,Farmácia Bem Estar,03-04,04-06
+188,21:20,Farmácia Bem Estar,03-04,09-17
+189,21:25,Pizzaria Forno a Lenha,09-15,14-01
+190,21:27,Mercado Bom Preço,12-06,03-10
+191,21:28,Mercado Bom Preço,12-06,09-05
+192,21:28,Farmácia Bem Estar,03-04,09-11
+193,21:35,Mercado Bom Preço,12-06,11-11
+194,21:41,Mercado Bom Preço,12-06,09-05
+195,21:46,Farmácia Bem Estar,03-04,12-09
+196,21:52,Mercado Bom Preço,12-06,01-14
+197,21:55,Farmácia Bem Estar,03-04,03-19
+198,21:56,Farmácia Bem Estar,03-04,12-11
+199,21:57,Pizzaria Forno a Lenha,09-15,07-06
+200,21:59,Pizzaria Forno a Lenha,09-15,07-00
