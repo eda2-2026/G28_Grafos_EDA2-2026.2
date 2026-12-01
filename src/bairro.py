@@ -12,7 +12,13 @@ Regras da simulação (seed 42, sempre o mesmo bairro):
   - 3 lojas parceiras e 200 pedidos de um dia, com cliente numa esquina
     sorteada.
 """
+import csv
 import random
+from pathlib import Path
+
+from src.grafo import Grafo
+
+PASTA_DADOS = Path(__file__).resolve().parent.parent / "dados"
 
 SEED = 42
 LINHAS = 15
@@ -109,4 +115,46 @@ def gerar_pedidos(esquinas, quantidade=NUM_PEDIDOS, seed=SEED):
         pedidos.append({"id": i, "horario": f"{m // 60:02d}:{m % 60:02d}", "loja": loja,
                         "origem": id_esquina(*pos), "destino": rnd.choice(clientes)})
     return pedidos
+
+
+# ----------------------------------------------------------------------
+# Do CSV para o grafo
+# ----------------------------------------------------------------------
+def montar_grafo(esquinas, ruas, com_obras=False):
+    """Monta o grafo dirigido: esquina = vértice, quarteirão = aresta (peso = minutos).
+
+    Mão dupla vira ida e volta; mão única, só origem -> destino. Quarteirão em
+    obra fica de fora (a não ser com com_obras=True).
+    """
+    g = Grafo()
+    for e in esquinas:
+        g.adicionar_vertice(e["id"], (int(e["linha"]), int(e["coluna"])), e["nome"])
+    for r in ruas:
+        if r["situacao"] == "obra" and not com_obras:
+            continue
+        tempo = int(r["tempo_min"])
+        if r["mao"] == "dupla":
+            g.adicionar_via_dupla(r["origem"], r["destino"], tempo)
+        else:
+            g.adicionar_aresta(r["origem"], r["destino"], tempo)
+    return g
+
+
+def _ler_csv(nome, pasta):
+    with open(Path(pasta) / nome, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def carregar_base(pasta=PASTA_DADOS):
+    """Lê esquinas.csv e ruas.csv. Devolve (esquinas, ruas) como listas de dicts."""
+    return _ler_csv("esquinas.csv", pasta), _ler_csv("ruas.csv", pasta)
+
+
+def carregar_bairro(pasta=PASTA_DADOS, com_obras=False):
+    """O bairro da base de dados, pronto para os algoritmos."""
+    return montar_grafo(*carregar_base(pasta), com_obras=com_obras)
+
+
+def carregar_pedidos(pasta=PASTA_DADOS):
+    return _ler_csv("pedidos.csv", pasta)
 
