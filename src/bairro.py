@@ -158,3 +158,63 @@ def carregar_bairro(pasta=PASTA_DADOS, com_obras=False):
 def carregar_pedidos(pasta=PASTA_DADOS):
     return _ler_csv("pedidos.csv", pasta)
 
+
+# ----------------------------------------------------------------------
+# Desenho do mapa no terminal
+# ----------------------------------------------------------------------
+LEGENDA = ("Legenda: ═ ║ avenida   ─ │ rua   > < v ^ mão única   ╳ obra\n"
+           "         ● rota   ○ esquina explorada   · esquina não explorada   "
+           "L loja   C cliente   ! marcada")
+
+
+def desenhar_mapa(esquinas, ruas, caminho=(), explorados=(), marcados=(),
+                  origem=None, destino=None, lojas=()):
+    """Desenha o bairro em texto. Cada esquina é um símbolo e cada quarteirão,
+    o traço entre duas esquinas. Devolve a string (quem chama imprime)."""
+    pos = {e["id"]: (int(e["linha"]), int(e["coluna"])) for e in esquinas}
+    linhas = max(p[0] for p in pos.values()) + 1
+    colunas = max(p[1] for p in pos.values()) + 1
+    caminho, explorados, marcados, lojas = set(caminho), set(explorados), set(marcados), set(lojas)
+
+    horiz, vert = {}, {}
+    for r in ruas:
+        (l1, c1), (l2, c2) = pos[r["origem"]], pos[r["destino"]]
+        if r["situacao"] == "obra":
+            traco = " ╳ " if l1 == l2 else "╳"
+        elif r["tipo"] == "avenida":
+            traco = "═══" if l1 == l2 else "║"
+        elif r["mao"] == "dupla":
+            traco = "───" if l1 == l2 else "│"
+        elif l1 == l2:
+            traco = "──>" if c2 > c1 else "<──"
+        else:
+            traco = "v" if l2 > l1 else "^"
+        if l1 == l2:
+            horiz[(l1, min(c1, c2))] = traco
+        else:
+            vert[(min(l1, l2), c1)] = traco
+
+    def simbolo(v):
+        if v == origem or v in lojas:
+            return "L"
+        if v == destino:
+            return "C"
+        if v in marcados:
+            return "!"
+        if v in caminho:
+            return "●"
+        if v in explorados:
+            return "○"
+        return "·"
+
+    saida = []
+    for l in range(linhas):
+        texto = ""
+        for c in range(colunas):
+            texto += simbolo(id_esquina(l, c))
+            if c + 1 < colunas:
+                texto += horiz.get((l, c), "   ")
+        saida.append("  " + texto)
+        if l + 1 < linhas:
+            saida.append("  " + "".join(vert.get((l, c), " ") + "   " for c in range(colunas)).rstrip())
+    return "\n".join(saida)
