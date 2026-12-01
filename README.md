@@ -32,15 +32,64 @@ Base simulada de um bairro em grade, gerada por [`dados/gerar_base.py`](dados/ge
 - **Ruas comuns:** 2 a 4 min por quarteirão. 120 são de mão única (`mao = unica`, só de `origem` para `destino`) e 32 estão em obra (`situacao = obra`).
 - O `id` da esquina é `linha-coluna`: `03-04` é o cruzamento da linha 3 com a coluna 4.
 
+## Estrutura e como rodar
+
+```
+├── dados/                  # base CSV e gerador
+├── src/
+│   ├── grafo.py            # Grafo (lista de adjacência) e Rota (resultado comum das buscas)
+│   └── bairro.py           # gera a base, lê o CSV, monta o grafo e desenha o mapa
+└── testes.py               # testes de corretude
+```
+
+```bash
+python testes.py            # "Todos os testes passaram." (Python 3.10+, sem bibliotecas externas)
+python dados/gerar_base.py  # gera a base de novo (mesmo resultado)
+```
+
+## Grafo
+
+[`src/grafo.py`](src/grafo.py) · **Lista de adjacência:** cada esquina guarda um dicionário `{vizinha: minutos}`. Slides: seção 3.1, representação por lista e por matriz de adjacência.
+
+| | Lista de adjacência | Matriz de adjacência |
+|---|---|---|
+| Memória | O(V + E): 300 + 957 entradas | O(V²): 90.000 células, mais de 98% vazias |
+| Percorrer os vizinhos de uma esquina | O(grau), no máximo 4 | O(V), sempre 300 |
+| Saber se a rua u → v existe | O(1) (dicionário) | O(1) |
+
+BFS e DFS passam o tempo todo percorrendo vizinhos, então a lista é a escolha certa para um mapa de ruas, onde cada esquina tem poucas vizinhas.
+
+Ao montar o grafo, mão dupla vira duas arestas (ida e volta), mão única vira uma, e quarteirão em obra não entra. Os 565 quarteirões viram **957 arestas**.
+
+As buscas devolvem uma `Rota`: caminho, minutos (soma dos pesos), quarteirões (número de arestas) e a ordem em que explorou as esquinas. Assim a DFS e a BFS são comparadas pelos mesmos números.
+
+## BFS
+
+(Luan, em andamento)
+
+## Ordenação topológica
+
+(Luan, em andamento)
+
+## Resultados e análise experimental
+
+(Luan, em andamento)
+
+## Recomendação para o cliente
+
+(Luan, em andamento)
+
 ## Divisão do trabalho
 
 - **Enzo:** base de dados, grafo, DFS, conexidade forte e quarteirões críticos, testes dessas partes e demonstração.
 - **Luan:** BFS (rota com menos quarteirões), ordenação topológica das paradas de uma rodada de entregas, benchmark com bairros de vários tamanhos, comparação BFS × DFS, gráficos, análise e recomendação.
 
+A BFS e a ordenação topológica usam a mesma classe `Grafo` (a ordenação, para o grafo de paradas: loja antes do cliente). A BFS devolve uma `Rota`, como a `dfs`, o que deixa a comparação direta. Para o benchmark, `gerar_bairro(linhas, colunas)` gera bairros de qualquer tamanho.
+
 ## Andamento
 
 - [x] Base de dados do bairro
-- [ ] Grafo em lista de adjacência
+- [x] Grafo em lista de adjacência
 - [ ] DFS, conexidade forte e quarteirões críticos
 - [ ] Demonstração da DFS e da conexidade forte
 - [ ] BFS
