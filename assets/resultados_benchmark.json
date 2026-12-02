@@ -1,0 +1,114 @@
+{
+  "gerado_em": "2026-12-02T14:58:19",
+  "python": "3.14.7",
+  "maquina": "Windows AMD64",
+  "seed": 42,
+  "repeticoes_medianas": 5,
+  "dfs": "src.buscas.dfs (DFS iterativa compartilhada do Enzo)",
+  "bairros": [
+    {
+      "nome": "base_real",
+      "linhas": 15,
+      "colunas": 20,
+      "vertices": 300,
+      "arestas_dirigidas": 957,
+      "pares_consultados": 200,
+      "algoritmos": {
+        "BFS": {
+          "tempo_execucao_ms": 35.064,
+          "rotas_encontradas": 200,
+          "taxa_sucesso_pct": 100.0,
+          "quarteiroes_medios": 10.765,
+          "tempo_rota_min_medio": 30.88,
+          "esquinas_visitadas_medias": 140.08
+        },
+        "DFS": {
+          "tempo_execucao_ms": 84.905,
+          "rotas_encontradas": 200,
+          "taxa_sucesso_pct": 100.0,
+          "quarteiroes_medios": 129.505,
+          "tempo_rota_min_medio": 330.78,
+          "esquinas_visitadas_medias": 156.19
+        }
+      }
+    },
+    {
+      "nome": "simulado",
+      "linhas": 30,
+      "colunas": 40,
+      "vertices": 1200,
+      "arestas_dirigidas": 3902,
+      "pares_consultados": 200,
+      "algoritmos": {
+        "BFS": {
+          "tempo_execucao_ms": 155.136,
+          "rotas_encontradas": 200,
+          "taxa_sucesso_pct": 100.0,
+          "quarteiroes_medios": 22.265,
+          "tempo_rota_min_medio": 59.505,
+          "esquinas_visitadas_medias": 543.08
+        },
+        "DFS": {
+          "tempo_execucao_ms": 291.831,
+          "rotas_encontradas": 200,
+          "taxa_sucesso_pct": 100.0,
+          "quarteiroes_medios": 481.485,
+          "tempo_rota_min_medio": 1314.46,
+          "esquinas_visitadas_medias": 568.655
+        }
+      }
+    },
+    {
+      "nome": "simulado",
+      "linhas": 45,
+      "colunas": 60,
+      "vertices": 2700,
+      "arestas_dirigidas": 8809,
+      "pares_consultados": 200,
+      "algoritmos": {
+        "BFS": {
+          "tempo_execucao_ms": 341.819,
+          "rotas_encontradas": 200,
+          "taxa_sucesso_pct": 100.0,
+          "quarteiroes_medios": 35.81,
+          "tempo_rota_min_medio": 100.06,
+          "esquinas_visitadas_medias": 1362.175
+        },
+        "DFS": {
+          "tempo_execucao_ms": 678.406,
+          "rotas_encontradas": 200,
+          "taxa_sucesso_pct": 100.0,
+          "quarteiroes_medios": 1167.23,
+          "tempo_rota_min_medio": 3296.45,
+          "esquinas_visitadas_medias": 1361.365
+        }
+      }
+    },
+    {
+      "nome": "simulado",
+      "linhas": 60,
+      "colunas": 80,
+      "vertices": 4800,
+      "arestas_dirigidas": 15718,
+      "pares_consultados": 200,
+      "algoritmos": {
+        "BFS": {
+          "tempo_execucao_ms": 619.247,
+          "rotas_encontradas": 200,
+          "taxa_sucesso_pct": 100.0,
+          "quarteiroes_medios": 48.165,
+          "tempo_rota_min_medio": 135.215,
+          "esquinas_visitadas_medias": 2391.355
+        },
+        "DFS": {
+          "tempo_execucao_ms": 1170.918,
+          "rotas_encontradas": 200,
+          "taxa_sucesso_pct": 100.0,
+          "quarteiroes_medios": 1957.535,
+          "tempo_rota_min_medio": 5582.19,
+          "esquinas_visitadas_medias": 2268.31
+        }
+      }
+    }
+  ]
+}
