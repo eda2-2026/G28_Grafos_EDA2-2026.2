@@ -38,7 +38,8 @@ Base simulada de um bairro em grade, gerada por [`dados/gerar_base.py`](dados/ge
 ├── dados/                  # base CSV e gerador
 ├── src/
 │   ├── grafo.py            # Grafo (lista de adjacência) e Rota (resultado comum das buscas)
-│   └── bairro.py           # gera a base, lê o CSV, monta o grafo e desenha o mapa
+│   ├── bairro.py           # gera a base, lê o CSV, monta o grafo e desenha o mapa
+│   └── buscas.py           # DFS e análise de alcance
 └── testes.py               # testes de corretude
 ```
 
@@ -62,6 +63,21 @@ BFS e DFS passam o tempo todo percorrendo vizinhos, então a lista é a escolha 
 Ao montar o grafo, mão dupla vira duas arestas (ida e volta), mão única vira uma, e quarteirão em obra não entra. Os 565 quarteirões viram **957 arestas**.
 
 As buscas devolvem uma `Rota`: caminho, minutos (soma dos pesos), quarteirões (número de arestas) e a ordem em que explorou as esquinas. Assim a DFS e a BFS são comparadas pelos mesmos números.
+
+## DFS
+
+[`src/buscas.py`](src/buscas.py) · **Busca em profundidade com pilha.** Segue a primeira rua que encontra até não ter mais para onde ir, e só então volta. Custo O(V + E). A pilha é explícita, e não recursão: num bairro grande, a versão recursiva estouraria o limite de 1.000 chamadas do Python. A ordem de visita é a mesma da versão recursiva dos slides (seção 3.2), e há um teste que confere isso.
+
+**Para rota, a DFS é ruim.** No pedido 78, da farmácia até o outro lado do bairro, as duas esquinas estão a 14 quarteirões na grade. A DFS chega por um caminho de 252 quarteirões, 656 min. Na média dos 200 pedidos, ela faz 129,5 quarteirões (330,8 min) e explora 156,2 esquinas, enquanto a distância na grade é de 10,4 quarteirões.
+
+**Para alcance, a DFS é a ferramenta certa.** Com mão única, chegar não garante voltar. São duas DFS:
+
+1. no grafo, saindo da loja: aonde o motoboy **chega**;
+2. no grafo **transposto** (todas as setas invertidas), saindo da loja: de onde ele **consegue voltar**.
+
+Quem está nas duas tem ida e volta e forma a **componente fortemente conexa** da loja. É o teste de conexidade forte dos slides (seção 3.5): escolhe um vértice s e faz uma busca no grafo e outra no grafo invertido. Hoje, as 300 esquinas têm ida e volta para as três lojas.
+
+**E se a prefeitura interditar um quarteirão?** O programa simula o fechamento de cada um dos 434 quarteirões de rua abertos, um de cada vez, com 2 DFS por simulação. **17 são críticos:** se fecharem, alguma esquina fica sem acesso ou sem volta. Exemplo: com obra na Rua 1 entre `01-03` e `01-02`, dá para chegar em `01-03`, mas não dá para voltar sem andar na contramão. Assim a empresa sabe, antes de a obra começar, quais clientes avisar.
 
 ## BFS
 
@@ -90,7 +106,7 @@ A BFS e a ordenação topológica usam a mesma classe `Grafo` (a ordenação, pa
 
 - [x] Base de dados do bairro
 - [x] Grafo em lista de adjacência
-- [ ] DFS, conexidade forte e quarteirões críticos
+- [x] DFS, conexidade forte e quarteirões críticos
 - [ ] Demonstração da DFS e da conexidade forte
 - [ ] BFS
 - [ ] Ordenação topológica das paradas
