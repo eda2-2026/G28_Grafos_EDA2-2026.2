@@ -45,10 +45,10 @@ Base simulada de um bairro em grade, gerada por [`dados/gerar_base.py`](dados/ge
 │   └── ordenacao_topologica.py # ordem válida das paradas
 ├── assets/                 # dados e gráfico do benchmark BFS × DFS
 ├── comparacao.py           # benchmark de BFS e DFS
-├── demonstracao_bfs.py    # demonstração da parte do Luan
+├── demonstracao_bfs.py     # demonstração da parte de BFS
 ├── plot_resultados.py      # gera os gráficos do benchmark
 ├── testes.py               # runner único dos testes do projeto
-└── testes_bfs.py          # casos de teste de BFS e ordenação topológica
+└── testes_bfs.py           # casos de teste de BFS e ordenação topológica
 ```
 
 ```bash
@@ -102,7 +102,7 @@ python demonstracao_bfs.py
 python testes.py
 ```
 
-`demonstracao_bfs.py` acompanha a BFS no primeiro pedido real, mostrando a fila e as esquinas descobertas; em seguida, mostra a ordem das coletas e entregas de uma rodada. `testes.py` executa os testes do grafo, da base e da DFS do Enzo junto com os oito testes de BFS e ordenação topológica do Luan. Os casos do Luan ficam organizados em `testes_bfs.py`; use `python testes.py` para rodar a suíte completa.
+`demonstracao_bfs.py` acompanha a BFS no primeiro pedido real, mostrando a fila e as esquinas descobertas; em seguida, mostra a ordem das coletas e entregas de uma rodada. `testes.py` executa os testes do grafo, da base e da DFS junto com os oito testes de BFS e ordenação topológica. Os casos ficam organizados em `testes_bfs.py`; use `python testes.py` para rodar a suíte completa.
 
 ## Ordenação topológica
 
