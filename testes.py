@@ -8,9 +8,10 @@ calculada de outro jeito (força bruta), em grafos pequenos e no bairro da base.
 
 import random
 
-from src.bairro import (carregar_base, carregar_bairro, carregar_pedidos, gerar_bairro,
-                        gerar_pedidos)
-from src.buscas import alcancaveis, dfs
+from src.bairro import (LOJAS, carregar_base, carregar_bairro, carregar_pedidos,
+                        gerar_bairro, gerar_pedidos, id_esquina, montar_grafo,
+                        quarteiroes_abertos)
+from src.buscas import alcancaveis, analisar_alcance, bloqueios_criticos, dfs
 from src.grafo import Grafo, custo_do_caminho
 
 SEMENTE = 42
@@ -212,6 +213,49 @@ def dfs_nao_estoura_recursao():
     for i in range(20_000):                      # uma rua comprida de 20.000 esquinas
         g.adicionar_aresta(i, i + 1)
     assert dfs(g, 0, 20_000).quarteiroes == 20_000
+
+
+# ----------------------------------------------------------------------
+# Alcance (DFS no grafo e no transposto) e bloqueios
+# ----------------------------------------------------------------------
+@teste
+def analise_de_alcance():
+    g = mini_bairro()
+    a = analisar_alcance(g, "C")
+    assert a == {"ida_e_volta": {"C", "E"}, "sem_volta": set(), "sem_acesso": {"A", "B", "D", "F"}}
+    g.adicionar_aresta("E", "G")                 # G: entra por mão única e não sai
+    a = analisar_alcance(g, "C")
+    assert a["sem_volta"] == {"G"}
+
+
+@teste
+def alcance_no_bairro():
+    g = carregar_bairro()
+    for posicao in LOJAS.values():
+        a = analisar_alcance(g, id_esquina(*posicao))
+        assert len(a["ida_e_volta"]) == 300      # hoje toda esquina é atendida
+
+
+@teste
+def bloqueios_criticos_no_bairro():
+    esquinas, ruas = carregar_base()
+    g = carregar_bairro()
+    loja = id_esquina(*LOJAS["Farmácia Bem Estar"])
+    bloqueios = quarteiroes_abertos(ruas)
+    criticos = bloqueios_criticos(g, loja, bloqueios)
+    assert len(bloqueios) == 434 and len(criticos) == 17
+    # conferência independente, para TODOS os 434: fecha o quarteirão no CSV,
+    # remonta o grafo e mede ida e volta por força bruta (sem usar a DFS)
+    esperado = {}
+    for (via, origem, destino) in bloqueios:
+        ruas2 = [dict(r, situacao="obra") if (r["via"], r["origem"], r["destino"]) == (via, origem, destino)
+                 else r for r in ruas]
+        g2 = montar_grafo(esquinas, ruas2)
+        ida, volta = alcance_forca_bruta(g2, loja), alcance_forca_bruta(g2.transposto(), loja)
+        if ida != set(g2.vertices()) or volta != set(g2.vertices()):
+            esperado[(via, origem, destino)] = {"ida_e_volta": ida & volta, "sem_volta": ida - volta,
+                                                "sem_acesso": set(g2.vertices()) - ida}
+    assert criticos == esperado
 
 
 # ----------------------------------------------------------------------
