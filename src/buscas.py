@@ -52,3 +52,45 @@ def dfs(grafo, origem, destino=None, verbose=False):
 def alcancaveis(grafo, origem):
     """Todos os vértices que dá para alcançar saindo da origem (DFS)."""
     return set(dfs(grafo, origem).ordem_visita)
+
+
+def analisar_alcance(grafo, base):
+    """Onde o entregador consegue ir e voltar, partindo da base (a loja).
+
+    Usa duas DFS: uma no grafo (aonde chego saindo da loja) e outra no grafo
+    transposto (de onde consigo voltar para a loja). É o teste de conexidade
+    forte visto em aula (seção 3.5 dos slides).
+
+    Devolve um dict com conjuntos de vértices:
+      ida_e_volta: chega e volta (componente fortemente conexa da loja);
+      sem_volta: chega, mas não consegue voltar sem infração;
+      sem_acesso: nem chega.
+    """
+    ida = alcancaveis(grafo, base)
+    volta = alcancaveis(grafo.transposto(), base)
+    todos = set(grafo.vertices())
+    return {
+        "ida_e_volta": ida & volta,
+        "sem_volta": ida - volta,
+        "sem_acesso": todos - ida,
+    }
+
+
+def bloqueios_criticos(grafo, base, bloqueios):
+    """Simula cada bloqueio e diz quais deixam alguém sem acesso ou sem volta.
+
+    bloqueios: dict {nome: [(u, v), ...]} com as arestas que somem juntas
+    (uma rua de mão dupla interditada some nos dois sentidos).
+    Para cada bloqueio, copia o grafo, tira as arestas e roda analisar_alcance
+    (duas DFS). Custo: O(B · (V + E)) para B bloqueios.
+    Devolve {nome: análise} só com os bloqueios que causam problema.
+    """
+    criticos = {}
+    for nome, arestas in bloqueios.items():
+        g = grafo.copia()
+        for u, v in arestas:
+            g.remover_aresta(u, v)
+        analise = analisar_alcance(g, base)
+        if analise["sem_volta"] or analise["sem_acesso"]:
+            criticos[nome] = analise
+    return criticos

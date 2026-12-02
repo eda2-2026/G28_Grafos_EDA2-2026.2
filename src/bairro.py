@@ -140,6 +140,23 @@ def montar_grafo(esquinas, ruas, com_obras=False):
     return g
 
 
+def quarteiroes_abertos(ruas):
+    """Bloqueios possíveis: cada quarteirão de rua comum hoje livre.
+
+    Devolve {(via, origem, destino): [arestas que somem se ele fechar]}.
+    Avenidas ficam de fora: a prefeitura não fecha avenida inteira.
+    """
+    bloqueios = {}
+    for r in ruas:
+        if r["tipo"] != "rua" or r["situacao"] != "livre":
+            continue
+        arestas = [(r["origem"], r["destino"])]
+        if r["mao"] == "dupla":
+            arestas.append((r["destino"], r["origem"]))
+        bloqueios[(r["via"], r["origem"], r["destino"])] = arestas
+    return bloqueios
+
+
 def _ler_csv(nome, pasta):
     with open(Path(pasta) / nome, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
