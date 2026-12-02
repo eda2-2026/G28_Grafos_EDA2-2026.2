@@ -13,6 +13,7 @@ from src.bairro import (LOJAS, carregar_base, carregar_bairro, carregar_pedidos,
                         quarteiroes_abertos)
 from src.buscas import alcancaveis, analisar_alcance, bloqueios_criticos, dfs
 from src.grafo import Grafo, custo_do_caminho
+from testes_bfs import TESTES_BFS
 
 SEMENTE = 42
 
@@ -260,10 +261,11 @@ def bloqueios_criticos_no_bairro():
 
 # ----------------------------------------------------------------------
 def main():
-    for funcao in TESTES:
+    todos = TESTES + TESTES_BFS
+    for funcao in todos:
         funcao()
         print(f"  ok  {funcao.__name__}")
-    print(f"\n{len(TESTES)} testes. Todos os testes passaram.")
+    print(f"\n{len(todos)} testes. Todos os testes passaram.")
 
 
 if __name__ == "__main__":
