@@ -1,12 +1,16 @@
-"""Testes de corretude do grafo e da base do bairro.
+"""Testes de corretude do grafo e das buscas.
 
 Roda com: python testes.py
+
+Os resultados das buscas são conferidos contra uma resposta de referência
+calculada de outro jeito (força bruta), em grafos pequenos e no bairro da base.
 """
 
 import random
 
 from src.bairro import (carregar_base, carregar_bairro, carregar_pedidos, gerar_bairro,
                         gerar_pedidos)
+from src.buscas import alcancaveis, dfs
 from src.grafo import Grafo, custo_do_caminho
 
 SEMENTE = 42
@@ -31,6 +35,25 @@ def grafo_aleatorio(n, m, seed):
     for _ in range(m):
         g.adicionar_aresta(rnd.randrange(n), rnd.randrange(n), rnd.randint(1, 9))
     return g
+
+
+def alcance_forca_bruta(grafo, origem):
+    """Tudo que dá para alcançar, sem pilha nem fila: repete "entra quem tem aresta
+    vindo do conjunto" até nada mudar."""
+    arestas = grafo.arestas()
+    alcance = {origem}
+    while True:
+        novos = {v for u, v, _ in arestas if u in alcance} - alcance
+        if not novos:
+            return alcance
+        alcance |= novos
+
+
+def conferir_caminho(grafo, rota):
+    """O caminho começa na origem, termina no destino e só usa arestas do grafo."""
+    assert rota.caminho[0] == rota.origem and rota.caminho[-1] == rota.destino
+    assert rota.tempo_min == custo_do_caminho(grafo, rota.caminho)
+    assert len(set(rota.caminho)) == len(rota.caminho), "caminho repete vértice"
 
 
 def mini_bairro():
@@ -139,6 +162,56 @@ def grafo_do_bairro():
         elif r["mao"] == "unica":
             assert g.tem_aresta(r["origem"], r["destino"]) and not g.tem_aresta(r["destino"], r["origem"])
     assert carregar_bairro(com_obras=True).num_arestas() > g.num_arestas()
+
+
+# ----------------------------------------------------------------------
+# DFS
+# ----------------------------------------------------------------------
+@teste
+def dfs_mini_bairro():
+    g = mini_bairro()
+    rota = dfs(g, "A")
+    assert rota.ordem_visita == ["A", "B", "C", "E", "D"]   # vai fundo por B antes de D
+    rota = dfs(g, "A", "E")
+    assert rota.caminho == ["A", "B", "C", "E"]
+    assert dfs(g, "A", "A").caminho == ["A"]
+    assert not dfs(g, "A", "F").encontrou
+    assert alcancaveis(g, "A") == {"A", "B", "C", "D", "E"}
+    assert alcancaveis(g, "E") == {"C", "E"}
+
+
+@teste
+def dfs_mesma_ordem_da_recursiva():
+    def recursiva(g, v, visitado, ordem):
+        visitado.add(v)
+        ordem.append(v)
+        for w, _ in g.vizinhos(v):
+            if w not in visitado:
+                recursiva(g, w, visitado, ordem)
+        return ordem
+
+    for seed in range(20):
+        g = grafo_aleatorio(40, 100, seed)
+        assert dfs(g, 0).ordem_visita == recursiva(g, 0, set(), [])
+
+
+@teste
+def dfs_alcance_igual_forca_bruta():
+    for seed in range(20):
+        g = grafo_aleatorio(40, 70, seed)
+        assert alcancaveis(g, 0) == alcance_forca_bruta(g, 0)
+        for destino in range(40):
+            rota = dfs(g, 0, destino)
+            if rota.encontrou:
+                conferir_caminho(g, rota)
+
+
+@teste
+def dfs_nao_estoura_recursao():
+    g = Grafo()
+    for i in range(20_000):                      # uma rua comprida de 20.000 esquinas
+        g.adicionar_aresta(i, i + 1)
+    assert dfs(g, 0, 20_000).quarteiroes == 20_000
 
 
 # ----------------------------------------------------------------------
