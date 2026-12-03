@@ -46,13 +46,16 @@ Base simulada de um bairro em grade, gerada por [`dados/gerar_base.py`](dados/ge
 ├── assets/                 # dados e gráfico do benchmark BFS × DFS
 ├── comparacao.py           # benchmark de BFS e DFS
 ├── demonstracao_bfs.py     # demonstração da parte de BFS
+├── main.py                 # demonstração da DFS e da conexidade forte
 ├── plot_resultados.py      # gera os gráficos do benchmark
 ├── testes.py               # runner único dos testes do projeto
 └── testes_bfs.py           # casos de teste de BFS e ordenação topológica
 ```
 
 ```bash
-python testes.py            # "Todos os testes passaram." (Python 3.10+, sem bibliotecas externas)
+python main.py              # demonstração (Python 3.10+, sem bibliotecas externas)
+python main.py --pausar     # espera ENTER entre as partes
+python testes.py            # "Todos os testes passaram."
 python dados/gerar_base.py  # gera a base de novo (mesmo resultado)
 ```
 
@@ -86,6 +89,16 @@ As buscas devolvem uma `Rota`: caminho, minutos (soma dos pesos), quarteirões (
 Quem está nas duas tem ida e volta e forma a **componente fortemente conexa** da loja. É o teste de conexidade forte dos slides (seção 3.5): escolhe um vértice s e faz uma busca no grafo e outra no grafo invertido. Hoje, as 300 esquinas têm ida e volta para as três lojas.
 
 **E se a prefeitura interditar um quarteirão?** O programa simula o fechamento de cada um dos 434 quarteirões de rua abertos, um de cada vez, com 2 DFS por simulação. **17 são críticos:** se fecharem, alguma esquina fica sem acesso ou sem volta. Exemplo: com obra na Rua 1 entre `01-03` e `01-02`, dá para chegar em `01-03`, mas não dá para voltar sem andar na contramão. Assim a empresa sabe, antes de a obra começar, quais clientes avisar.
+
+## Demonstração da DFS e da conexidade forte
+
+`python main.py` desenha o bairro no terminal e mostra:
+
+1. **O bairro como grafo:** contagens e o mapa com avenidas, mão única, obras e lojas.
+2. **DFS:** a pilha passo a passo num mini bairro, a rota longa do pedido 78 no mapa e a média dos 200 pedidos.
+3. **Conexidade forte:** ida e volta das três lojas, os 17 quarteirões críticos e o mapa com a esquina que fica presa.
+
+`python testes.py` roda todos os testes do projeto. Nos 14 do grafo, da base e da DFS, a DFS é conferida contra a versão recursiva, e o alcance dela contra uma força bruta (repete "entra quem tem aresta vindo do conjunto" até nada mudar) em grafos aleatórios. Os bloqueios críticos são refeitos do zero: cada quarteirão é fechado na base, o grafo é remontado e o alcance é medido pela força bruta, sem usar a DFS.
 
 ## BFS
 
@@ -156,7 +169,7 @@ A BFS e a ordenação topológica usam a mesma classe `Grafo` (a ordenação, pa
 - [x] Base de dados do bairro
 - [x] Grafo em lista de adjacência
 - [x] DFS, conexidade forte e quarteirões críticos
-- [ ] Demonstração da DFS e da conexidade forte
+- [x] Demonstração da DFS e da conexidade forte
 - [x] BFS
 - [x] Ordenação topológica das paradas
 - [x] Benchmark, comparação BFS × DFS e gráficos
