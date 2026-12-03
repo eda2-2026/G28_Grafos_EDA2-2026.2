@@ -1,4 +1,4 @@
-"""Demonstração passo a passo: o bairro como grafo e a DFS.
+"""Demonstração passo a passo: o bairro como grafo, a DFS e a conexidade forte.
 
 Uso:  python main.py            (tudo de uma vez)
       python main.py --pausar   (espera ENTER entre as partes, bom para gravar o vídeo)
@@ -7,8 +7,8 @@ import sys
 from statistics import mean
 
 from src.bairro import (LEGENDA, LOJAS, carregar_base, carregar_bairro, carregar_pedidos,
-                        desenhar_mapa, id_esquina)
-from src.buscas import dfs
+                        desenhar_mapa, id_esquina, montar_grafo, quarteiroes_abertos)
+from src.buscas import analisar_alcance, bloqueios_criticos, dfs
 from src.grafo import Grafo
 
 PAUSAR = "--pausar" in sys.argv
@@ -96,12 +96,54 @@ def parte2(esquinas, ruas, g, pedido):
     print("  Para ROTA a DFS é ruim. Onde ela é a ferramenta certa vem na próxima parte.")
 
 
+def parte3(esquinas, ruas, g):
+    titulo("PARTE 3 — Conexidade forte: o entregador chega E volta?")
+    print("É onde a DFS é a ferramenta certa. Duas DFS: uma no grafo (aonde chego saindo da")
+    print("loja) e outra no grafo com as setas invertidas (de onde consigo voltar para a loja).\n")
+    todas_atendidas = True
+    for nome, posicao in LOJAS.items():
+        a = analisar_alcance(g, id_esquina(*posicao))
+        todas_atendidas &= len(a["ida_e_volta"]) == len(g)
+        print(f"  {nome:24} ida e volta: {len(a['ida_e_volta'])} | sem volta: {len(a['sem_volta'])}"
+              f" | sem acesso: {len(a['sem_acesso'])}")
+    print("  Hoje o bairro inteiro é atendido." if todas_atendidas
+          else "  Hoje já há esquinas que alguma loja não atende.")
+
+    loja = id_esquina(*LOJAS["Farmácia Bem Estar"])
+    bloqueios = quarteiroes_abertos(ruas)
+    criticos = bloqueios_criticos(g, loja, bloqueios)
+    pedidos = carregar_pedidos()
+    print(f"\nE se a prefeitura interditar um quarteirão? Simulei os {len(bloqueios)} quarteirões de rua")
+    print(f"abertos, um de cada vez (2 DFS por simulação). {len(criticos)} são CRÍTICOS:\n")
+    print(f"  {'quarteirão':34}{'fica sem acesso':>17}{'fica sem volta':>16}{'pedidos/dia':>13}")
+    for (via, origem, destino), a in criticos.items():
+        isoladas = a["sem_acesso"] | a["sem_volta"]
+        afetados = sum(p["destino"] in isoladas for p in pedidos)
+        print(f"  {via + ' ' + origem + ' / ' + destino:34}{', '.join(sorted(a['sem_acesso'])) or '-':>17}"
+              f"{', '.join(sorted(a['sem_volta'])) or '-':>16}{afetados:>13}")
+
+    (via, origem, destino), a = next(iter((k, v) for k, v in criticos.items() if v["sem_volta"]))
+    ruas_obra = [dict(r, situacao="obra") if (r["via"], r["origem"], r["destino"]) == (via, origem, destino)
+                 else r for r in ruas]
+    isoladas = a["sem_volta"] | a["sem_acesso"]
+    print(f"\nExemplo: obra na {via}, entre {origem} e {destino}. Dá para chegar em "
+          f"{', '.join(sorted(isoladas))},")
+    print("mas não existe caminho de volta para a loja: o motoboy entra e só sai na contramão.\n")
+    print(desenhar_mapa(esquinas, ruas_obra, marcados=isoladas, lojas=[loja]))
+    print(LEGENDA)
+    g_obra = montar_grafo(esquinas, ruas_obra)
+    assert analisar_alcance(g_obra, loja)["sem_volta"] == a["sem_volta"]
+    print("\nCom isso a empresa sabe, antes da obra começar, quais clientes avisar e onde")
+    print("não aceitar pedido de entrega.")
+
+
 def main():
     esquinas, ruas = carregar_base()
     g = carregar_bairro()
     pedido = next(p for p in carregar_pedidos() if p["id"] == PEDIDO_EXEMPLO)
     parte1(esquinas, ruas, g)
     parte2(esquinas, ruas, g, pedido)
+    parte3(esquinas, ruas, g)
 
 
 if __name__ == "__main__":
