@@ -129,7 +129,7 @@ Essa ordem resolve **o que precisa acontecer antes**, não a rota geográfica en
 
 O benchmark em [`comparacao.py`](comparacao.py) usa os 200 pedidos reais e 200 pares de esquinas gerados com seed 42 para cada bairro simulado. Repete cada conjunto de buscas cinco vezes e registra a mediana do tempo total. Os dados completos são salvos em [`assets/resultados_benchmark.json`](assets/resultados_benchmark.json), e [`plot_resultados.py`](plot_resultados.py) gera [`assets/bfs_vs_dfs.png`](assets/bfs_vs_dfs.png).
 
-**Implementações comparadas:** o benchmark chama `busca_em_largura()` de `src/bfs.py` e `dfs()` de `src/buscas.py`, a implementação iterativa do Enzo. As duas recebem os mesmos pares de origem e destino e retornam uma `Rota`. A DFS encontra um caminho válido, mas não garante o menor número de quarteirões; o caminho depende da ordem dos vizinhos.
+**Implementações comparadas:** o benchmark chama `busca_em_largura()` de `src/bfs.py` e `dfs()` de `src/buscas.py` a implementação iterativa. As duas recebem os mesmos pares de origem e destino e retornam uma `Rota`. A DFS encontra um caminho válido, mas não garante o menor número de quarteirões; o caminho depende da ordem dos vizinhos.
 
 | Bairro | Esquinas | Algoritmo | Quarteirões por rota (média) | Minutos por rota (média) | Esquinas visitadas (média) | 200 buscas (mediana, ms) |
 |---|---:|---|---:|---:|---:|---:|
@@ -155,7 +155,7 @@ python plot_resultados.py
 
 ## Recomendação para o cliente
 
-Se o objetivo operacional for passar por **menos quarteirões**, recomendamos BFS: ela garante o caminho com menos arestas, e o benchmark mostra que supera a DFS do Enzo nesse critério. Para prometer o **menor tempo de entrega**, não basta escolher a BFS ou a DFS — seria necessário usar um algoritmo que considere os pesos das ruas, como Dijkstra. A ordenação topológica complementa a rota ao garantir que todas as coletas venham antes das entregas correspondentes.
+Se o objetivo operacional for passar por **menos quarteirões**, recomendamos BFS: ela garante o caminho com menos arestas, e o benchmark mostra que supera a DFS nesse critério. Para prometer o **menor tempo de entrega**, não basta escolher a BFS ou a DFS — seria necessário usar um algoritmo que considere os pesos das ruas, como Dijkstra. A ordenação topológica complementa a rota ao garantir que todas as coletas venham antes das entregas correspondentes.
 
 ## Divisão do trabalho
 
