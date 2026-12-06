@@ -182,4 +182,4 @@ A BFS e a ordenação topológica usam a mesma classe `Grafo` (a ordenação, pa
 
 ## Vídeo de Apresentação
 
-(link do vídeo)
+[![Apresentação de Grafos](https://img.shields.io/badge/▶_Assistir_no_YouTube-red?logo=youtube&logoColor=white&style=for-the-badge)](https://www.youtube.com/watch?v=DIKWC9ZdrVI)
